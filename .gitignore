@@ -1,0 +1,47 @@
+# Dependencies and generated output
+node_modules/
+miniprogram_npm/
+.cache/
+artifacts/
+dist/
+build/
+coverage/
+*.zip
+
+# Local files and logs
+.DS_Store
+Thumbs.db
+*.log
+*.log.*
+logs/
+.vscode/
+.idea/
+.agents/
+.codex/
+*.local
+*.local.*
+local.config.*
+private.config.*
+config.private.*
+
+# Local credentials and secrets
+.env
+.env.*
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+.ssh/
+.aws/
+secrets/
+credentials/
+secrets.*
+credentials.*
+token.json
+tokens.json
+appsecret.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks

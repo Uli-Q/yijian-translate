@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "译见 · 划词翻译与按需 AI",
+  "version": "0.3.0",
+  "description": "选中英文先用浏览器本机模型翻译，按需点击 AI 结合语境翻译。无需基础接口密钥，支持 30 天本机缓存。",
+  "minimum_chrome_version": "148",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "offscreen"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "译见 · 阅读不必打断",
+    "default_popup": "ui/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "options_page": "ui/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "shared/core.js",
+        "content/capture.js",
+        "content/card.js",
+        "content/reader.js",
+        "content/entry.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}
